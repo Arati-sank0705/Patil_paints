@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patil Paints- Transform Your World With Color</title>
+  <meta name="description" content="Premium paint shop with interior, exterior paints & primers. Explore virtual color palettes, get color matching suggestions and coverage calculators.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="fas fa-palette me-2"></i>PATIL PAINTS</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto me-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="colors.html">Colors</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <button class="cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart me-1"></i> Cart
+        <span class="cart-badge" style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section" id="hero">
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="row align-items-center min-vh-100 pt-5">
+      <div class="col-lg-6 mb-4">
+        <p class="text-uppercase" style="color:var(--primary);font-weight:600;letter-spacing:3px;font-size:0.9rem;">✦ Premium Paint Solutions</p>
+        <h1 class="hero-title mb-3">Transform Your <br>World With <br>Color</h1>
+        <p class="hero-subtitle">Discover our curated collection of premium paints. From vibrant interiors to weather-proof exteriors — find the perfect shade for every surface.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="products.html" class="btn-primary-custom"><i class="fas fa-paint-roller me-2"></i>Shop Now</a>
+          <a href="colors.html" class="btn-outline-custom"><i class="fas fa-palette me-2"></i>Explore Colors</a>
+        </div>
+        <div class="d-flex gap-4 mt-4 pt-3" style="border-top:1px solid var(--glass-border);">
+          <div><span style="font-size:1.8rem;font-weight:800;color:var(--primary);">10000+</span><br><small style="color:var(--gray);">Colors</small></div>
+          <div><span style="font-size:1.8rem;font-weight:800;color:var(--secondary);">15K+</span><br><small style="color:var(--gray);">Happy Customers</small></div>
+          <div><span style="font-size:1.8rem;font-weight:800;color:var(--gold);">10yr</span><br><small style="color:var(--gray);">Warranty</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="images/hero_banner.png" alt="Premium Paint Collection" class="hero-img animate-fadeIn" style="max-height:500px;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shop Introduction -->
+<section class="section-padding" style="background:var(--dark2);">
+  <div class="container text-center">
+    <h2 class="section-title animate-on-scroll">Welcome to Patil Paints</h2>
+    <p class="section-subtitle animate-on-scroll mx-auto" style="max-width:700px;">Your one-stop destination for premium paints and color solutions. We bring you the finest quality paints with innovative tools to help you visualize and choose the perfect colors for your space.</p>
+    <div class="row g-4 mt-4">
+      <div class="col-lg-3 col-md-6 animate-on-scroll">
+        <div class="glass-card text-center h-100">
+          <div class="feature-icon mx-auto"><i class="fas fa-paint-roller"></i></div>
+          <h5 class="fw-bold mb-2">Premium Paints</h5>
+          <p style="color:var(--gray);font-size:0.9rem;">Curated collection of high-quality interior and exterior paints from top brands.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 animate-on-scroll">
+        <div class="glass-card text-center h-100">
+          <div class="feature-icon mx-auto" style="background:linear-gradient(135deg,var(--secondary),#1a9d8a);"><i class="fas fa-palette"></i></div>
+          <h5 class="fw-bold mb-2">Virtual Palette</h5>
+          <p style="color:var(--gray);font-size:0.9rem;">Explore 500+ colors with our interactive palette. Preview and match colors instantly.</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 animate-on-scroll">
+        <div class="glass-card text-center h-100">
+          <div class="feature-icon mx-auto" style="background:linear-gradient(135deg,var(--accent),#5a1d6e);"><i class="fas fa-calculator"></i></div>
+          <h5 class="fw-bold mb-2">Coverage Calculator</h5>
+          <p style="color:var(--gray);font-size:0.9rem;">Calculate exactly how much paint you need. Save money with accurate estimates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section-padding" id="featured">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title animate-on-scroll">Featured Products</h2>
+      <p class="section-subtitle animate-on-scroll">Handpicked bestsellers loved by thousands of customers</p>
+    </div>
+    <div class="row" id="featuredProducts"></div>
+    <div class="text-center mt-4">
+      <a href="products.html" class="btn-outline-custom"><i class="fas fa-arrow-right me-2"></i>View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- Color Preview Banner -->
+<section class="section-padding" style="background:linear-gradient(135deg,var(--dark2),var(--dark3));">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4">
+        <h2 class="section-title animate-on-scroll">Find Your Perfect Color</h2>
+        <p style="color:var(--gray);font-size:1.05rem;" class="mb-4 animate-on-scroll">Use our virtual color palette to explore warm, cool, and neutral shades. Get intelligent color matching suggestions and calculate exactly how much paint you need.</p>
+        <ul style="list-style:none;padding:0;">
+          <li class="mb-3 animate-on-scroll" style="color:var(--gray);"><i class="fas fa-check-circle me-2" style="color:var(--success);"></i> Interactive color palette with 48+ shades</li>
+          <li class="mb-3 animate-on-scroll" style="color:var(--gray);"><i class="fas fa-check-circle me-2" style="color:var(--success);"></i> Smart color matching — complementary, analogous & accent</li>
+          <li class="mb-3 animate-on-scroll" style="color:var(--gray);"><i class="fas fa-check-circle me-2" style="color:var(--success);"></i> Coverage area calculator for accurate estimates</li>
+        </ul>
+        <a href="colors.html" class="btn-primary-custom mt-2"><i class="fas fa-palette me-2"></i>Explore Colors</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="d-flex flex-wrap gap-3 justify-content-center animate-on-scroll" id="colorPreviewGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand" style="background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;"><i class="fas fa-palette me-2" style="-webkit-text-fill-color:var(--primary);"></i>Patil Paints</div>
+        <p style="color:var(--gray);font-size:0.9rem;">Your trusted partner for premium paints and color solutions. Transforming spaces since 2010.</p>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6 class="fw-bold mb-3">Quick Links</h6>
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="products.html">Products</a>
+          <a href="colors.html">Colors</a><a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6 class="fw-bold mb-3">Categories</h6>
+        <div class="footer-links">
+          <a href="products.html?cat=interior">Interior Paints</a>
+          <a href="products.html?cat=exterior">Exterior Paints</a>
+          <a href="products.html?cat=primers">Primers</a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <div style="color:var(--gray);font-size:0.9rem;">
+          <p><i class="fas fa-map-marker-alt me-2" style="color:var(--primary);"></i>Jyotiba Sankulan, Umbraj</p>
+          <p><i class="fas fa-phone me-2" style="color:var(--primary);"></i>+91 95279 35997</p>
+          <p><i class="fas fa-envelope me-2" style="color:var(--primary);"></i>patilsunny618@gmail.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center"><p class="mb-0">&copy; 2026 Patil Paints. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h5 class="fw-bold mb-0"><i class="fas fa-shopping-cart me-2"></i>Your Cart</h5>
+    <button class="btn btn-link text-light" onclick="toggleCart()" style="font-size:1.5rem;text-decoration:none;">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="d-flex justify-content-between cart-total">
+      <span>Total:</span><span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn"><i class="fas fa-lock me-2"></i>Proceed to Checkout</button>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Render featured products
+  document.addEventListener('DOMContentLoaded', () => {
+    const featured = products.filter(p => p.featured);
+    document.getElementById('featuredProducts').innerHTML = featured.map(p => createProductCard(p)).join('');
+
+    // Color preview grid on homepage
+    const allColors = [...colorPalette.warm.slice(0,6), ...colorPalette.cool.slice(0,6), ...colorPalette.neutral.slice(0,6)];
+    document.getElementById('colorPreviewGrid').innerHTML = allColors.map(c =>
+      `<div style="width:60px;height:60px;border-radius:12px;background:${c.hex};transition:all 0.3s;cursor:pointer;border:2px solid rgba(255,255,255,0.1);" 
+        onmouseenter="this.style.transform='scale(1.2)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.4)'" 
+        onmouseleave="this.style.transform='scale(1)';this.style.boxShadow='none'"
+        title="${c.name} - ${c.hex}"></div>`
+    ).join('');
+
+    Cart.renderSidebar();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Patil Paints</title>
+  <meta name="description" content="Get in touch with PaiTit Color Studio. Visit our shop, call us, or send a message.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-palette me-2"></i>PATIL PAINTS</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span
+          class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto me-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="colors.html">Colors</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="cart-btn" onclick="toggleCart()"><i class="fas fa-shopping-cart me-1"></i> Cart <span
+            class="cart-badge" style="display:none;">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section style="padding:140px 0 60px;background:linear-gradient(135deg,var(--dark),var(--dark2));">
+    <div class="container text-center">
+      <h1 class="section-title">Contact Us</h1>
+      <p class="section-subtitle mb-0">We'd love to hear from you. Get in touch today!</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section-padding" style="padding-top:40px;">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Shop Information -->
+        <div class="col-lg-5 mb-4">
+          <div class="contact-card mb-4">
+            <h4 class="fw-bold mb-4"><i class="fas fa-store me-2" style="color:var(--primary);"></i>Shop Information
+            </h4>
+            <div class="mb-4">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <h6 class="fw-bold">Patil Paints</h6>
+              <p style="color:var(--gray);font-size:0.9rem;">Jyotiba Sankulan, Umbraj</p>
+            </div>
+            <div class="mb-4">
+              <div class="contact-icon" style="background:linear-gradient(135deg,var(--secondary),#1a9d8a);"><i
+                  class="fas fa-phone-alt"></i></div>
+              <h6 class="fw-bold">Phone</h6>
+              <p style="color:var(--gray);">+91 95279 35997</p>
+            </div>
+            <div class="mb-4">
+              <div class="contact-icon" style="background:linear-gradient(135deg,var(--gold),#cc9900);"><i
+                  class="fas fa-envelope"></i></div>
+              <h6 class="fw-bold">Email</h6>
+              <p style="color:var(--gray);">patilsunny618@gmail.com</p>
+            </div>
+            <div>
+              <div class="contact-icon" style="background:linear-gradient(135deg,var(--success),#1a9d6a);"><i
+                  class="fas fa-clock"></i></div>
+              <h6 class="fw-bold">Business Hours</h6>
+              <p style="color:var(--gray);">Mon-Sat: 9:00 AM - 8:00 PM<br>Sun: 10:00 AM - 6:00 PM</p>
+            </div>
+          </div>
+
+          <!-- Quick Contact Options -->
+          <div class="d-flex flex-column gap-3">
+            <a href="tel:+91 95279 35997" class="quick-action-btn call-btn">
+              <i class="fas fa-phone-alt"></i> Call Now
+            </a>
+            <a href="https://wa.me/919527935997?text=Hi%20PaiTit!%20I%20need%20help%20with%20paint%20selection."
+              target="_blank" class="quick-action-btn whatsapp-btn">
+              <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form + Map -->
+        <div class="col-lg-7">
+          <div class="contact-card mb-4">
+            <h4 class="fw-bold mb-4"><i class="fas fa-paper-plane me-2" style="color:var(--secondary);"></i>Send a
+              Message</h4>
+            <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold" style="font-size:0.9rem;">Your Name</label>
+                  <input type="text" class="form-control" id="contactName" placeholder="John Doe" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold" style="font-size:0.9rem;">Your Email</label>
+                  <input type="email" class="form-control" id="contactEmail" placeholder="john@example.com" required>
+                </div>
+              </div>
+              <label class="form-label fw-bold" style="font-size:0.9rem;">Message</label>
+              <textarea class="form-control" id="contactMessage" placeholder="Tell us how we can help you..." rows="5"
+                required></textarea>
+              <button type="submit" class="btn-primary-custom w-100 mt-3" style="padding:14px;">
+                <i class="fas fa-paper-plane me-2"></i>Send Message
+              </button>
+            </form>
+            <div id="formSuccess" style="display:none;" class="text-center py-4">
+              <i class="fas fa-check-circle" style="font-size:3rem;color:var(--success);"></i>
+              <h5 class="fw-bold mt-3">Message Sent!</h5>
+              <p style="color:var(--gray);">Thank you for contacting us. We'll get back to you shortly.</p>
+              <button class="btn-outline-custom" onclick="resetForm()" style="font-size:0.85rem;padding:8px 20px;">Send
+                Another</button>
+            </div>
+          </div>
+
+          <!-- Google Maps -->
+          <div class="contact-card">
+            <h4 class="fw-bold mb-3"><i class="fas fa-map me-2" style="color:var(--gold);"></i>Our Location</h4>
+            <div class="map-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500!2d74.101831!3d17.4046955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc229917afa8d29%3A0x49c522d087e78566!2sVijay%20cycles%20%26%20toys!5e0!3m2!1sen!2sin!4v1713816164000!5m2!1sen!2sin"
+                width="100%" height="350" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand"
+            style="background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+            <i class="fas fa-palette me-2" style="-webkit-text-fill-color:var(--primary);"></i>Patil Paints</div>
+          <p style="color:var(--gray);font-size:0.9rem;">Your trusted partner for premium paints and color solutions.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h6 class="fw-bold mb-3">Quick Links</h6>
+          <div class="footer-links"><a href="index.html">Home</a><a href="products.html">Products</a><a
+              href="colors.html">Colors</a><a href="contact.html">Contact</a></div>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6 class="fw-bold mb-3">Categories</h6>
+          <div class="footer-links"><a href="products.html?cat=interior">Interior Paints</a><a
+              href="products.html?cat=exterior">Exterior Paints</a><a href="products.html?cat=primers">Primers</a></div>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h6 class="fw-bold mb-3">Contact</h6>
+          <div style="color:var(--gray);font-size:0.9rem;">
+            <p><i class="fas fa-map-marker-alt me-2" style="color:var(--primary);"></i>Jyotiba Sankulan, Umbraj</p>
+            <p><i class="fas fa-phone me-2" style="color:var(--primary);"></i>+91 95279 35997</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 Patil Paints. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h5 class="fw-bold mb-0"><i class="fas fa-shopping-cart me-2"></i>Your Cart</h5><button
+        class="btn btn-link text-light" onclick="toggleCart()"
+        style="font-size:1.5rem;text-decoration:none;">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="d-flex justify-content-between cart-total"><span>Total:</span><span id="cartTotal">₹0</span></div>
+      <button class="checkout-btn"><i class="fas fa-lock me-2"></i>Proceed to Checkout</button>
+    </div>
+  </div>
+  <div class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      const email = document.getElementById('contactEmail').value;
+      const message = document.getElementById('contactMessage').value;
+      if (!name || !email || !message) { showToast('Please fill all fields', 'danger'); return; }
+      // Simulate sending (no backend)
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+      showToast('Message sent successfully!');
+    }
+    function resetForm() {
+      document.getElementById('contactForm').reset();
+      document.getElementById('contactForm').style.display = 'block';
+      document.getElementById('formSuccess').style.display = 'none';
+    }
+    document.addEventListener('DOMContentLoaded', () => { Cart.renderSidebar(); });
+  </script>
+</body>
+
+</html>
